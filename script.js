@@ -44,7 +44,7 @@
   // Split headings accessibly, then reveal each one as it approaches the viewport.
   const sectionHeadings = [...document.querySelectorAll('main > .section .section-heading')];
   const headingMotionAllowed = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const headingLeadIn = Math.round(Math.min(Math.max(window.innerHeight * 0.2, 140), 260));
+  const headingLeadIn = Math.round(Math.min(Math.max(window.innerHeight * 0.1, 72), 128));
   const headingObserver = ('IntersectionObserver' in window && headingMotionAllowed)
     ? new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
