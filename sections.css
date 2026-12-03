@@ -3948,3 +3948,73 @@ main > .section .section-heading.heading-letters.heading-revealed .heading-lette
     object-position: center 38%;
   }
 }
+
+
+/* ABOUT portraits: use the supplied photographs as photographed, never inverted.
+   A fixed portrait window keeps every member image framed consistently. */
+.about-section .about-visual {
+  position: relative;
+  min-height: 0;
+  height: clamp(390px, 34vw, 540px);
+  aspect-ratio: 4 / 5;
+  align-self: center;
+  overflow: hidden;
+  background: #1b1a18;
+}
+.about-section .about-visual::before {
+  z-index: 2;
+  inset: 6% 6% 7% 7%;
+  pointer-events: none;
+}
+.about-section .about-visual > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center 42%;
+  filter: none;
+  mix-blend-mode: normal;
+  opacity: 1;
+  transform: none;
+}
+.about-section .about-visual:hover > img,
+.about-section .about-visual:focus-visible > img {
+  opacity: 1;
+  transform: scale(1.035);
+}
+.about-section .about-visual .visual-counter,
+.about-section .about-visual .visual-caption {
+  z-index: 4;
+  text-shadow: 0 1px 8px rgba(0,0,0,.7);
+  color: #f2eee5;
+  pointer-events: none;
+}
+.about-section .about-visual .visual-caption {
+  padding-top: 22px;
+  background: linear-gradient(transparent, rgba(0,0,0,.46));
+}
+.about-section .about-visual .about-pink-slip {
+  z-index: 5;
+}
+@media (min-width: 701px) {
+  .about-section .about-layout {
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  }
+}
+@media (max-width: 980px) {
+  .about-section .about-visual {
+    height: clamp(340px, 48vw, 460px);
+  }
+}
+@media (max-width: 700px) {
+  .about-section .about-visual {
+    width: min(100%, 430px);
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 4 / 5;
+    justify-self: center;
+  }
+}
