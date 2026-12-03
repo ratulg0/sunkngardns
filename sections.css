@@ -3585,56 +3585,7 @@ main > .section::after {
 }
 
 
-/* Section headings: smooth letter-by-letter rendering from left to right. */
-main > .section .section-heading.heading-letters {
-  opacity: 1;
-  translate: none;
-  clip-path: none;
-}
-
-main > .section .section-heading.heading-letters .heading-letter {
-  display: inline-block;
-  opacity: 0;
-  transform: translate3d(-.2em, 0, 0) scaleX(.94);
-  transform-origin: left center;
-  margin-right: -.025em;
-  will-change: transform, opacity;
-  backface-visibility: hidden;
-}
-
-main > .section.is-in-view .section-heading.heading-letters .heading-letter {
-  animation: heading-letter-flow .76s cubic-bezier(.16, 1, .3, 1) both;
-  animation-delay: calc(45ms * var(--letter-index));
-}
-
-@keyframes heading-letter-flow {
-  0% {
-    opacity: 0;
-    transform: translate3d(-.2em, 0, 0) scaleX(.94);
-  }
-  70% {
-    opacity: 1;
-    transform: translate3d(.025em, 0, 0) scaleX(1.012);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scaleX(1);
-  }
-}
-
-/* Reduced-motion users receive the complete heading without the staggered entrance. */
-@media (prefers-reduced-motion: reduce) {
-  main > .section .section-heading.heading-letters .heading-letter {
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-    filter: none !important;
-    will-change: auto;
-  }
-}
-
-
-/* Heading contrast and safe visible fallback for every section. */
+/* Heading contrast and one-time, viewport-led entrance. */
 .listen-section .section-heading,
 .music-section .section-heading,
 .booking-section .section-heading {
@@ -3653,37 +3604,46 @@ main > .section .section-heading.heading-letters {
 }
 
 main > .section .section-heading.heading-letters .heading-letter {
+  display: inline-block;
   color: inherit !important;
   opacity: 1;
   transform: none;
+  transform-origin: left bottom;
+  margin-right: -.025em;
+  will-change: auto;
+  backface-visibility: hidden;
 }
 
-/* Smooth, stronger left-to-right render; visibility does not depend on the observer firing. */
-main > .section.is-in-view .section-heading.heading-letters .heading-letter {
-  animation: heading-letter-flow-refined .64s cubic-bezier(.2,.8,.25,1) both;
-  animation-delay: calc(30ms * var(--letter-index));
+/* Hide only while an IntersectionObserver is waiting for the heading's approach. */
+main > .section .section-heading.heading-letters.heading-pending .heading-letter {
+  opacity: 0;
+  transform: translate3d(0, .14em, 0);
+  will-change: opacity, transform;
 }
 
-@keyframes heading-letter-flow-refined {
+/* The heading itself triggers this once, just before it reaches the viewport. */
+main > .section .section-heading.heading-letters.heading-revealed .heading-letter {
+  animation: heading-letter-entry .62s cubic-bezier(.22, .68, .2, 1) both;
+  animation-delay: calc(22ms * var(--letter-index));
+}
+
+@keyframes heading-letter-entry {
   0% {
-    opacity: .18;
-    transform: translate3d(-.14em, 0, 0) scaleX(.97);
-  }
-  72% {
-    opacity: .96;
-    transform: translate3d(.012em, 0, 0) scaleX(1.006);
+    opacity: 0;
+    transform: translate3d(0, .14em, 0) scale(.985);
   }
   100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scaleX(1);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  main > .section .section-heading.heading-letters .heading-letter {
+  main > .section .section-heading.heading-letters.heading-pending .heading-letter,
+  main > .section .section-heading.heading-letters.heading-revealed .heading-letter {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
-    filter: none !important;
+    will-change: auto;
   }
 }

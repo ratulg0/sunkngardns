@@ -41,8 +41,21 @@
     }
   });
 
-  // Split section headings into accessible letter spans for a smooth left-to-right reveal.
+  // Split headings accessibly, then reveal each one as it approaches the viewport.
   const sectionHeadings = [...document.querySelectorAll('main > .section .section-heading')];
+  const headingMotionAllowed = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const headingLeadIn = Math.round(Math.min(Math.max(window.innerHeight * 0.2, 140), 260));
+  const headingObserver = ('IntersectionObserver' in window && headingMotionAllowed)
+    ? new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.remove('heading-pending');
+          entry.target.classList.add('heading-revealed');
+          headingObserver.unobserve(entry.target);
+        });
+      }, { rootMargin: `0px 0px ${headingLeadIn}px 0px`, threshold: 0 })
+    : null;
+
   sectionHeadings.forEach((heading) => {
     const label = heading.textContent.trim();
     if (!label || heading.classList.contains('heading-letters')) return;
@@ -53,12 +66,18 @@
       span.className = 'heading-letter';
       span.setAttribute('aria-hidden', 'true');
       span.style.setProperty('--letter-index', String(index));
-      span.textContent = letter === ' ' ? '\u00a0' : letter;
+      span.textContent = letter === ' ' ? '\\u00a0' : letter;
       return span;
     });
 
     heading.replaceChildren(...fragments);
     heading.classList.add('heading-letters');
+
+    // Unsupported browsers and reduced-motion users get the complete static heading.
+    if (headingObserver) {
+      heading.classList.add('heading-pending');
+      headingObserver.observe(heading);
+    }
   });
 
   if ('IntersectionObserver' in window) {
