@@ -40,6 +40,27 @@
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     }
   });
+
+  // Split section headings into accessible letter spans for a smooth left-to-right reveal.
+  const sectionHeadings = [...document.querySelectorAll('main > .section .section-heading')];
+  sectionHeadings.forEach((heading) => {
+    const label = heading.textContent.trim();
+    if (!label || heading.classList.contains('heading-letters')) return;
+
+    heading.setAttribute('aria-label', label);
+    const fragments = [...label].map((letter, index) => {
+      const span = document.createElement('span');
+      span.className = 'heading-letter';
+      span.setAttribute('aria-hidden', 'true');
+      span.style.setProperty('--letter-index', String(index));
+      span.textContent = letter === ' ' ? '\u00a0' : letter;
+      return span;
+    });
+
+    heading.replaceChildren(...fragments);
+    heading.classList.add('heading-letters');
+  });
+
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
