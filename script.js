@@ -98,6 +98,138 @@
     sections.forEach((section) => observer.observe(section));
   }
 
+  // About carousel: three editorial slides, with a five-second, visibility-aware rotation.
+  const aboutCarousel = document.querySelector('[data-about-carousel]');
+  if (aboutCarousel) {
+    const aboutTrack = aboutCarousel.querySelector('[data-about-track]');
+    const aboutViewport = aboutCarousel.querySelector('[data-about-viewport]');
+    const aboutSlides = [...aboutCarousel.querySelectorAll('[data-about-slide]')];
+    const aboutDots = [...aboutCarousel.querySelectorAll('[data-about-dot]')];
+    const aboutPrevious = aboutCarousel.querySelector('[data-about-prev]');
+    const aboutNext = aboutCarousel.querySelector('[data-about-next]');
+    const aboutStatus = aboutCarousel.querySelector('[data-about-status]');
+    const aboutMotionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const aboutSlideCount = aboutSlides.length;
+    let aboutActiveIndex = 0;
+    let aboutTimer = 0;
+    let aboutInView = true;
+    let aboutPointerPaused = false;
+    let aboutFocusPaused = false;
+    let aboutDocumentVisible = !document.hidden;
+    let aboutSwipeStart = null;
+
+    const updateAboutSlide = (nextIndex) => {
+      aboutActiveIndex = (nextIndex + aboutSlideCount) % aboutSlideCount;
+      const offset = (aboutActiveIndex * 100) / aboutSlideCount;
+      aboutTrack.style.transform = 'translate3d(-' + offset + '%, 0, 0)';
+
+      aboutSlides.forEach((slide, index) => {
+        const isActive = index === aboutActiveIndex;
+        slide.setAttribute('aria-hidden', String(!isActive));
+        slide.inert = !isActive;
+      });
+
+      aboutDots.forEach((dot, index) => {
+        const isActive = index === aboutActiveIndex;
+        dot.classList.toggle('is-active', isActive);
+        dot.setAttribute('aria-pressed', String(isActive));
+      });
+
+      if (aboutStatus) {
+        aboutStatus.innerHTML = String(aboutActiveIndex + 1).padStart(2, '0')
+          + ' <span>/ ' + String(aboutSlideCount).padStart(2, '0') + '</span>';
+      }
+    };
+
+    const stopAboutAutoplay = () => {
+      if (aboutTimer) window.clearInterval(aboutTimer);
+      aboutTimer = 0;
+    };
+
+    const syncAboutAutoplay = () => {
+      stopAboutAutoplay();
+      const canRotate = !aboutMotionPreference.matches
+        && aboutDocumentVisible
+        && aboutInView
+        && !aboutPointerPaused
+        && !aboutFocusPaused;
+      if (canRotate && aboutSlideCount > 1) {
+        aboutTimer = window.setInterval(() => updateAboutSlide(aboutActiveIndex + 1), 5000);
+      }
+    };
+
+    const moveAboutSlide = (nextIndex) => {
+      updateAboutSlide(nextIndex);
+      syncAboutAutoplay();
+    };
+
+    updateAboutSlide(0);
+    aboutPrevious?.addEventListener('click', () => moveAboutSlide(aboutActiveIndex - 1));
+    aboutNext?.addEventListener('click', () => moveAboutSlide(aboutActiveIndex + 1));
+    aboutDots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const selectedIndex = Number(dot.dataset.aboutDot);
+        if (Number.isInteger(selectedIndex)) moveAboutSlide(selectedIndex);
+      });
+    });
+
+    aboutCarousel.addEventListener('mouseenter', () => {
+      aboutPointerPaused = true;
+      syncAboutAutoplay();
+    });
+    aboutCarousel.addEventListener('mouseleave', () => {
+      aboutPointerPaused = false;
+      syncAboutAutoplay();
+    });
+    aboutCarousel.addEventListener('focusin', () => {
+      aboutFocusPaused = true;
+      syncAboutAutoplay();
+    });
+    aboutCarousel.addEventListener('focusout', (event) => {
+      if (!aboutCarousel.contains(event.relatedTarget)) {
+        aboutFocusPaused = false;
+        syncAboutAutoplay();
+      }
+    });
+    document.addEventListener('visibilitychange', () => {
+      aboutDocumentVisible = !document.hidden;
+      syncAboutAutoplay();
+    });
+    aboutMotionPreference.addEventListener?.('change', syncAboutAutoplay);
+
+    aboutCarousel.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        moveAboutSlide(aboutActiveIndex - 1);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        moveAboutSlide(aboutActiveIndex + 1);
+      }
+    });
+
+    aboutViewport?.addEventListener('pointerdown', (event) => {
+      if (event.pointerType !== 'touch' && event.pointerType !== 'pen') return;
+      aboutSwipeStart = event.clientX;
+    }, { passive: true });
+    aboutViewport?.addEventListener('pointerup', (event) => {
+      if (aboutSwipeStart === null) return;
+      const distance = event.clientX - aboutSwipeStart;
+      aboutSwipeStart = null;
+      if (Math.abs(distance) < 48) return;
+      moveAboutSlide(aboutActiveIndex + (distance < 0 ? 1 : -1));
+    }, { passive: true });
+    aboutViewport?.addEventListener('pointercancel', () => { aboutSwipeStart = null; }, { passive: true });
+
+    if ('IntersectionObserver' in window) {
+      const aboutVisibilityObserver = new IntersectionObserver((entries) => {
+        aboutInView = entries.some((entry) => entry.isIntersecting);
+        syncAboutAutoplay();
+      }, { threshold: 0.12 });
+      aboutVisibilityObserver.observe(aboutCarousel);
+    }
+    syncAboutAutoplay();
+  }
+
   // Interactive Listen artwork: pointer parallax on desktop, a short response to touch.
   const listenSection = document.querySelector('.listen-section');
   const listenArt = listenSection?.querySelector('.listen-art');
