@@ -5,6 +5,8 @@
   --muted: #656159;
   --rule: rgba(18, 18, 17, .28);
   --pink: #ed3b68;
+  --pink-ink: #c2194a; /* pink for text on light paper: 5.1:1 (the brand pink is 3.3:1) */
+  --pink-text: var(--pink-ink);
   --yellow: #d9bb16;
   --dark: #111110;
   --dark-rule: rgba(242, 238, 229, .27);
@@ -59,7 +61,7 @@ img[loading="lazy"] { height: auto; }
 }
 .nav-number { font: 400 11px/1.05 var(--mono); letter-spacing: 0; }
 .nav-label { font: 600 12px/1.15 var(--display); letter-spacing: .025em; }
-.nav-link:hover, .nav-link.is-active { color: var(--pink); }
+.nav-link:hover, .nav-link.is-active { color: var(--pink-text); }
 .nav-link.is-active::before { height: 32px; }
 .nav-bottom { flex: 0 0 25%; width: 100%; min-height: 100px; display: flex; flex-direction: column; align-items: center; padding-top: 15px; }
 .nav-line { flex: 1; min-height: 25px; width: 1px; background: var(--rule); }
@@ -118,9 +120,9 @@ h2 span { color: #aaa69d; }
 .streaming-links a { display: inline-flex; align-items: center; gap: 9px; min-height: 42px; padding-right: clamp(8px, 1.5vw, 22px); border-right: 1px solid var(--rule); font-size: 9px; letter-spacing: .04em; text-transform: uppercase; transition: color .2s; }
 .streaming-links a:last-child { padding-right: 0; border-right: 0; }
 .platform-icon { width: 32px; height: 32px; flex: 0 0 32px; color: var(--ink); }
-.external-arrow { color: var(--pink); opacity: 0; transition: opacity .2s; }
-.streaming-links a:hover, .streaming-links a:focus-visible { color: var(--pink); }
-.streaming-links a:hover .platform-icon, .streaming-links a:focus-visible .platform-icon { color: var(--pink); }
+.external-arrow { color: var(--pink-text); opacity: 0; transition: opacity .2s; }
+.streaming-links a:hover, .streaming-links a:focus-visible { color: var(--pink-text); }
+.streaming-links a:hover .platform-icon, .streaming-links a:focus-visible .platform-icon { color: var(--pink-text); }
 .streaming-links a:hover .external-arrow, .streaming-links a:focus-visible .external-arrow { opacity: 1; }
 
 /* 02 / About — dark paper, restrained original drawing and editorial copy. */
@@ -134,7 +136,7 @@ h2 span { color: #aaa69d; }
 .about-copy .title-underline { background: var(--paper); }
 .body-copy { max-width: 390px; margin: 0 0 17px; color: #d1cdc3; font-size: 9px; line-height: 1.8; }
 .outlined-link { display: inline-flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 29px; border: 1px solid rgba(242,238,229,.55); padding: 0 11px; font-size: 7px; letter-spacing: .11em; transition: background .2s, color .2s; }
-.outlined-link span { color: var(--pink); font-size: 14px; }
+.outlined-link span { color: var(--pink-text); font-size: 14px; }
 .outlined-link:hover { background: var(--paper); color: var(--ink); }
 .about-visual { position: relative; align-self: stretch; min-height: 175px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .about-visual::before { content: ""; position: absolute; inset: 6% 6% 7% 11%; z-index: 0; background: #201f1c; border: 1px solid rgba(242,238,229,.17); }
@@ -174,7 +176,7 @@ h2 span { color: #aaa69d; }
 .track-lines i { height: 1px; width: 100%; background: var(--rule); }
 .release-note { display: flex; align-items: center; justify-content: center; gap: 11px; max-width: 1160px; margin: 12px auto 0; border-top: 1px solid var(--rule); padding-top: 6px; font-size: 6px; letter-spacing: .15em; }
 .release-note p { margin: 0; }
-.note-star { color: var(--pink); font-size: 12px; }
+.note-star { color: var(--pink-text); font-size: 12px; }
 
 /* 04 / Booking — one strong contact action and a genuinely usable inquiry form. */
 .booking-section { padding-bottom: 0; color: var(--paper); background-color: var(--dark); background-image: url("assets/dark-grain.svg"); background-size: 420px 420px; background-repeat: repeat; border-color: var(--dark-rule); overflow: hidden; }
@@ -1185,7 +1187,7 @@ p, .intro-copy, .body-copy, .music-aside, .booking-description, .form-note,
 
 #streaming-links a:hover,
 #streaming-links a:focus-visible {
-  color: var(--pink);
+  color: var(--pink-text);
   border: none !important;
   outline: none !important;
   background: transparent !important;
@@ -1194,14 +1196,14 @@ p, .intro-copy, .body-copy, .music-aside, .booking-description, .form-note,
 }
 #streaming-links a:hover .platform-icon,
 #streaming-links a:focus-visible .platform-icon {
-  color: var(--pink);
+  color: var(--pink-text);
   filter: drop-shadow(0 0 5px rgba(241, 59, 104, .64)) drop-shadow(0 0 12px rgba(241, 59, 104, .34));
   transform: scale(1.08);
   animation-play-state: paused;
 }
 #streaming-links a:hover span:not(.external-arrow),
 #streaming-links a:focus-visible span:not(.external-arrow) {
-  color: var(--pink);
+  color: var(--pink-text);
   text-shadow: 0 0 5px rgba(241, 59, 104, .62), 0 0 12px rgba(241, 59, 104, .3);
   animation-play-state: paused;
 }
@@ -1829,4 +1831,10 @@ body.sound-feature-ready .sound-toggle { visibility: visible; }
 @media (prefers-reduced-motion: reduce) {
   .sound-toggle { transition: none; }
   .sound-toggle:hover { transform: none; }
+}
+
+/* Pink text keeps the brand pink on dark surfaces and uses the darker ink pink on light paper. */
+.about-section, .video-section, .booking-section, .site-footer { --pink-text: var(--pink); }
+@media (max-width: 620px) {
+  .side-nav { --pink-text: var(--pink); }
 }

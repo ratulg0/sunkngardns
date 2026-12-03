@@ -588,7 +588,7 @@
 }
 
 .release-note p { margin: 0; }
-.note-star { color: var(--pink); font-size: 15px; }
+.note-star { color: var(--pink-text); font-size: 15px; }
 
 /* 04 / BOOKING — a clear invitation paired with a calm, readable inquiry form. */
 .booking-section {
@@ -1989,7 +1989,7 @@
 }
 
 .track-number {
-  color: var(--pink);
+  color: var(--pink-text);
   font: 600 15px/1 var(--display);
 }
 
@@ -2014,14 +2014,14 @@
 }
 
 .track-listen span {
-  color: var(--pink);
+  color: var(--pink-text);
   font-size: 15px;
   transition: transform .2s ease;
 }
 
 .track-listen:hover,
 .track-listen:focus-visible {
-  color: var(--pink);
+  color: var(--pink-text);
   border-color: var(--pink);
 }
 
@@ -2324,7 +2324,7 @@
   flex: 0 0 auto;
   margin-left: auto;
   opacity: .7 !important;
-  color: var(--pink);
+  color: var(--pink-text);
   font: 500 16px/1 var(--display);
   translate: 0 0;
   transition: translate .28s ease, opacity .28s ease, color .28s ease;
@@ -2376,7 +2376,7 @@
 #streaming-links a:hover .external-arrow,
 #streaming-links a:focus-visible .external-arrow {
   opacity: 1 !important;
-  color: var(--pink);
+  color: var(--pink-text);
   translate: 3px -2px;
 }
 
@@ -4029,4 +4029,92 @@ main > .section .section-heading.heading-letters.heading-revealed .heading-lette
     aspect-ratio: 4 / 5;
     justify-self: center;
   }
+}
+
+
+/* ------------------------------------------------------------------
+   Readability floor (outside Booking): nothing under 11px, clickable
+   text at least 12px. Placed last so it wins over the older per-section
+   overrides above; adjust the numbers here rather than hunting through
+   the file. Contrast: pink text on paper uses --pink-ink (see styles.css).
+   ------------------------------------------------------------------ */
+
+/* Micro-labels, counters, captions and kickers: 11px */
+body .nav-caption,
+body .streaming-heading,
+body .streaming-heading span,
+body .visual-counter,
+body .visual-caption,
+body .visual-caption span,
+body .visual-hover-cue,
+body .about-member-note,
+body .about-carousel-autoplay,
+body .about-bottomline,
+body .about-bottomline > span:not(.bottomline-center),
+body .album-kicker,
+body .track-list-heading,
+body .track-list-heading span,
+body .release-note p,
+body .videos-meta,
+body .video-frame-index,
+body .video-frame-caption,
+body .video-card-kicker,
+body .videos-footnote,
+body .videos-footnote > span:not(.videos-footnote-mark),
+body .site-footer > span,
+body .footer-year {
+  font-size: 11px;
+}
+
+/* Status text and clickable links: 12px */
+body .about-carousel-status,
+body .about-carousel-status span,
+body .outlined-link,
+body .track-listen,
+body .video-watch-link,
+body .back-top {
+  font-size: 12px;
+}
+
+/* Decorative stars keep their original, larger size. */
+body .bottomline-center { font-size: 13px; }
+body .videos-footnote-mark { font-size: 15px; }
+
+/* Platform names: readable size, wrapping between words (never "…" or mid-word breaks). */
+body .listen-section #streaming-links a > span:not(.external-arrow) {
+  font-size: 12px;
+  line-height: 1.15;
+  letter-spacing: 0;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: normal;
+}
+body .listen-section #streaming-links a {
+  gap: 6px !important;
+  padding-left: 7px !important;
+  padding-right: 7px !important;
+}
+@media (min-width: 981px) and (max-width: 1449px) {
+  body #streaming-links .platform-icon-frame {
+    width: 34px;
+    height: 34px;
+    flex-basis: 34px;
+  }
+}
+/* In the two widths where the cards are narrowest, give the name the arrow's space. */
+@media (min-width: 621px) and (max-width: 820px), (min-width: 981px) and (max-width: 1120px) {
+  body #streaming-links .external-arrow { display: none; }
+}
+
+/* Small phones: keep the bottom lines tidy at the larger size. */
+@media (max-width: 620px) {
+  body .videos-footnote {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+}
+@media (max-width: 400px) {
+  body .about-bottomline { letter-spacing: .08em; }
 }
