@@ -3632,3 +3632,58 @@ main > .section.is-in-view .section-heading.heading-letters .heading-letter {
     will-change: auto;
   }
 }
+
+
+/* Heading contrast and safe visible fallback for every section. */
+.listen-section .section-heading,
+.music-section .section-heading,
+.booking-section .section-heading {
+  color: var(--ink) !important;
+}
+
+.about-section .section-heading,
+.video-section .section-heading {
+  color: var(--paper) !important;
+}
+
+main > .section .section-heading.heading-letters {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+main > .section .section-heading.heading-letters .heading-letter {
+  color: inherit !important;
+  opacity: 1;
+  transform: none;
+}
+
+/* Smooth, stronger left-to-right render; visibility does not depend on the observer firing. */
+main > .section.is-in-view .section-heading.heading-letters .heading-letter {
+  animation: heading-letter-flow-refined .64s cubic-bezier(.2,.8,.25,1) both;
+  animation-delay: calc(30ms * var(--letter-index));
+}
+
+@keyframes heading-letter-flow-refined {
+  0% {
+    opacity: .18;
+    transform: translate3d(-.14em, 0, 0) scaleX(.97);
+  }
+  72% {
+    opacity: .96;
+    transform: translate3d(.012em, 0, 0) scaleX(1.006);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main > .section .section-heading.heading-letters .heading-letter {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
