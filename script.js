@@ -11,6 +11,114 @@
   // Add the band's confirmed booking email here before launch.
   const BOOKING_EMAIL = '';
 
+  // Optional site-wide soundtrack. Audio only starts after an explicit visitor action.
+  const soundtrack = document.querySelector('#site-soundtrack');
+  const soundGate = document.querySelector('#sound-gate');
+  const soundToggle = document.querySelector('#sound-toggle');
+  const soundStatus = document.querySelector('#sound-status');
+  const soundWithMusic = document.querySelector('#sound-with-music');
+  const soundWithoutMusic = document.querySelector('#sound-without-music');
+  let soundGateOpen = Boolean(soundGate && !soundGate.classList.contains('is-dismissed'));
+  const soundGateBackground = [
+    document.querySelector('.skip-link'),
+    document.querySelector('.mobile-topbar'),
+    document.querySelector('#site-nav'),
+    document.querySelector('#nav-scrim'),
+    document.querySelector('main')
+  ].filter(Boolean);
+
+  function updateSoundToggle() {
+    if (!soundToggle || !soundtrack) return;
+    const playing = !soundtrack.paused && !soundtrack.ended;
+    soundToggle.classList.toggle('is-playing', playing);
+    soundToggle.setAttribute('aria-pressed', String(playing));
+    soundToggle.setAttribute('aria-label', playing ? 'Pause Sarhadein' : 'Play Sarhadein');
+    soundToggle.title = playing ? 'Pause Sarhadein' : 'Play Sarhadein';
+  }
+
+  function showSoundError() {
+    if (soundStatus) {
+      soundStatus.textContent = 'Sarhadein could not be loaded. The audio file needs to be available at assets/sarhadein.mp3.';
+      soundStatus.classList.add('is-visible');
+    }
+    updateSoundToggle();
+  }
+
+  async function playSoundtrack() {
+    if (!soundtrack) return;
+    soundtrack.volume = 0.48;
+    try {
+      await soundtrack.play();
+      if (soundStatus) {
+        soundStatus.textContent = '';
+        soundStatus.classList.remove('is-visible');
+      }
+      updateSoundToggle();
+    } catch (error) {
+      updateSoundToggle();
+      showSoundError();
+    }
+  }
+
+  function dismissSoundGate() {
+    if (!soundGate || !soundGateOpen) return;
+    soundGateOpen = false;
+    soundGate.classList.add('is-dismissed');
+    soundGate.setAttribute('aria-hidden', 'true');
+    soundGate.inert = true;
+    document.body.classList.remove('sound-gate-active');
+    soundGateBackground.forEach((element) => { element.inert = false; });
+    soundToggle?.focus({ preventScroll: true });
+  }
+
+  if (soundGateOpen) {
+    document.body.classList.add('sound-gate-active');
+    soundGateBackground.forEach((element) => { element.inert = true; });
+    window.setTimeout(() => soundWithMusic?.focus(), 0);
+    document.addEventListener('keydown', (event) => {
+      if (!soundGateOpen) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopPropagation();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const choices = [soundWithMusic, soundWithoutMusic].filter(Boolean);
+      const first = choices[0], last = choices[choices.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first?.focus();
+      }
+    }, true);
+  }
+
+  soundWithMusic?.addEventListener('click', () => {
+    dismissSoundGate();
+    void playSoundtrack();
+  });
+
+  soundWithoutMusic?.addEventListener('click', () => {
+    soundtrack?.pause();
+    updateSoundToggle();
+    dismissSoundGate();
+  });
+
+  soundToggle?.addEventListener('click', () => {
+    if (!soundtrack) return;
+    if (soundtrack.paused || soundtrack.ended) void playSoundtrack();
+    else soundtrack.pause();
+  });
+
+  soundtrack?.addEventListener('play', updateSoundToggle);
+  soundtrack?.addEventListener('pause', updateSoundToggle);
+  soundtrack?.addEventListener('ended', updateSoundToggle);
+  soundtrack?.addEventListener('error', showSoundError);
+  updateSoundToggle();
+
+
   function setDrawer(open) {
     nav.classList.toggle('is-open', open);
     scrim.classList.toggle('is-visible', open);

@@ -45,6 +45,27 @@
   </nav>
   <button class="nav-scrim" id="nav-scrim" aria-label="Close navigation"></button>
 
+  <audio id="site-soundtrack" src="assets/sarhadein.mp3" preload="none" loop></audio>
+  <button class="sound-toggle" id="sound-toggle" type="button" aria-label="Play Sarhadein" aria-pressed="false">
+    <svg data-sound-on viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l5 4V6l-5 4H4Z"/><path d="M16 9a5 5 0 0 1 0 6M18.5 6.5a8.5 8.5 0 0 1 0 11"/></svg>
+    <svg data-sound-off viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l5 4V6l-5 4H4Z"/><path d="m16 9 5 6m0-6-5 6"/></svg>
+  </button>
+  <span class="sound-status" id="sound-status" role="status" aria-live="polite"></span>
+  <div class="sound-gate" id="sound-gate" role="dialog" aria-modal="true" aria-labelledby="sound-gate-title" aria-describedby="sound-gate-description">
+    <div class="sound-gate-panel">
+      <p class="sound-gate-kicker">SUNKNGARDNS <span>✳</span> SOUND CHECK</p>
+      <span class="sound-gate-rule" aria-hidden="true"></span>
+      <h2 id="sound-gate-title">HOW WOULD YOU LIKE TO LISTEN?</h2>
+      <p class="sound-gate-description" id="sound-gate-description">Let <em>Sarhadein</em> play while you explore, or keep the site quiet. You can change your choice at any time.</p>
+      <div class="sound-gate-actions">
+        <button class="sound-choice sound-choice-primary" id="sound-with-music" type="button">CONTINUE WITH MUSIC <span aria-hidden="true">↗</span></button>
+        <button class="sound-choice" id="sound-without-music" type="button">CONTINUE WITHOUT MUSIC <span aria-hidden="true">↗</span></button>
+      </div>
+      <p class="sound-gate-footnote">YOU'RE IN CONTROL OF THE SOUND.</p>
+    </div>
+  </div>
+
+
   <main id="main">
     <section class="section listen-section" id="listen" aria-labelledby="listen-title">
       <div class="brand-banner brand-loading" aria-label="SUNKNGARDNS English wordmark with emblem">
