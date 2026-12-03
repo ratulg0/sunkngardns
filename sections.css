@@ -307,6 +307,18 @@
   transform: translateY(0);
 }
 
+/* Touch devices have no hover, so the "explore" cue stays visible there. */
+@media (hover: none), (pointer: coarse) {
+  .visual-hover-cue {
+    opacity: 1;
+    transform: none;
+    padding: 9px 11px;
+    font-size: 11px;
+    background: rgba(17, 17, 16, .72);
+    border-color: rgba(242, 238, 229, .55);
+  }
+}
+
 .about-pink-slip {
   right: 8%;
   top: 15%;

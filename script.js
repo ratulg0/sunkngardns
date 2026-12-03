@@ -11,21 +11,10 @@
   // Add the band's confirmed booking email here before launch.
   const BOOKING_EMAIL = '';
 
-  // Optional site-wide soundtrack. Audio only starts after an explicit visitor action.
+  // Optional site-wide soundtrack. It is off by default and only starts when the visitor taps the speaker button.
   const soundtrack = document.querySelector('#site-soundtrack');
-  const soundGate = document.querySelector('#sound-gate');
   const soundToggle = document.querySelector('#sound-toggle');
   const soundStatus = document.querySelector('#sound-status');
-  const soundWithMusic = document.querySelector('#sound-with-music');
-  const soundWithoutMusic = document.querySelector('#sound-without-music');
-  let soundGateOpen = Boolean(soundGate && !soundGate.classList.contains('is-dismissed'));
-  const soundGateBackground = [
-    document.querySelector('.skip-link'),
-    document.querySelector('.mobile-topbar'),
-    document.querySelector('#site-nav'),
-    document.querySelector('#nav-scrim'),
-    document.querySelector('main')
-  ].filter(Boolean);
 
   function updateSoundToggle() {
     if (!soundToggle || !soundtrack) return;
@@ -63,52 +52,6 @@
       }
     }
   }
-
-  function dismissSoundGate() {
-    if (!soundGate || !soundGateOpen) return;
-    soundGateOpen = false;
-    soundGate.classList.add('is-dismissed');
-    soundGate.setAttribute('aria-hidden', 'true');
-    soundGate.inert = true;
-    document.body.classList.remove('sound-gate-active');
-    soundGateBackground.forEach((element) => { element.inert = false; });
-    soundToggle?.focus({ preventScroll: true });
-  }
-
-  if (soundGateOpen) {
-    document.body.classList.add('sound-gate-active');
-    soundGateBackground.forEach((element) => { element.inert = true; });
-    window.setTimeout(() => soundWithMusic?.focus(), 0);
-    document.addEventListener('keydown', (event) => {
-      if (!soundGateOpen) return;
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        event.stopPropagation();
-        return;
-      }
-      if (event.key !== 'Tab') return;
-      const choices = [soundWithMusic, soundWithoutMusic].filter(Boolean);
-      const first = choices[0], last = choices[choices.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last?.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first?.focus();
-      }
-    }, true);
-  }
-
-  soundWithMusic?.addEventListener('click', () => {
-    dismissSoundGate();
-    void playSoundtrack();
-  });
-
-  soundWithoutMusic?.addEventListener('click', () => {
-    soundtrack?.pause();
-    updateSoundToggle();
-    dismissSoundGate();
-  });
 
   soundToggle?.addEventListener('click', () => {
     if (!soundtrack) return;
