@@ -36,9 +36,9 @@
     soundToggle.title = playing ? 'Pause Sarhadein' : 'Play Sarhadein';
   }
 
-  function showSoundError() {
+  function showSoundError(message = 'Sarhadein could not be loaded. Please check your connection and try again.') {
     if (soundStatus) {
-      soundStatus.textContent = 'Sarhadein could not be loaded. The audio file needs to be available at assets/sarhadein.mp3.';
+      soundStatus.textContent = message;
       soundStatus.classList.add('is-visible');
     }
     updateSoundToggle();
@@ -56,7 +56,11 @@
       updateSoundToggle();
     } catch (error) {
       updateSoundToggle();
-      showSoundError();
+      if (error?.name === 'NotAllowedError') {
+        showSoundError('Playback was blocked by the browser. Tap the speaker button to try again.');
+      } else {
+        showSoundError();
+      }
     }
   }
 
@@ -115,8 +119,9 @@
   soundtrack?.addEventListener('play', updateSoundToggle);
   soundtrack?.addEventListener('pause', updateSoundToggle);
   soundtrack?.addEventListener('ended', updateSoundToggle);
-  soundtrack?.addEventListener('error', showSoundError);
+  soundtrack?.addEventListener('error', () => showSoundError());
   updateSoundToggle();
+  document.body.classList.add('sound-feature-ready');
 
 
   function setDrawer(open) {
