@@ -3899,3 +3899,52 @@ main > .section .section-heading.heading-letters.heading-revealed .heading-lette
     transition: none !important;
   }
 }
+
+
+/* Member and band photographs: preserve their natural colour and editorial crop. */
+.about-section .about-member-photo,
+.about-section .about-visual:has(.about-band-photo) {
+  background: #171614;
+}
+.about-section .about-member-photo img,
+.about-section .about-band-photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center 42%;
+  filter: none;
+  mix-blend-mode: normal;
+  opacity: .94;
+}
+.about-section .about-member-photo::before,
+.about-section .about-visual:has(.about-band-photo)::before {
+  z-index: 1;
+  border-color: rgba(242,238,229,.24);
+  background: linear-gradient(180deg, rgba(12,11,10,.04) 48%, rgba(12,11,10,.48) 100%);
+  pointer-events: none;
+}
+.about-section .about-member-photo .visual-counter,
+.about-section .about-member-photo .visual-caption,
+.about-section .about-visual:has(.about-band-photo) .visual-counter,
+.about-section .about-visual:has(.about-band-photo) .visual-caption,
+.about-section .about-visual:has(.about-band-photo) .visual-hover-cue {
+  z-index: 2;
+}
+.about-section .about-member-photo:hover img,
+.about-section .about-member-photo:focus-visible img,
+.about-section .about-visual:has(.about-band-photo):hover .about-band-photo,
+.about-section .about-visual:has(.about-band-photo):focus-visible .about-band-photo {
+  transform: scale(1.035);
+  opacity: 1;
+}
+@media (max-width: 700px) {
+  .about-section .about-member-photo img,
+  .about-section .about-band-photo {
+    object-position: center 38%;
+  }
+}
