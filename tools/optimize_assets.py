@@ -124,6 +124,11 @@ def main() -> None:
     save_variant("Ink Tree Cluster on Transparent Background.png", "tree-cluster.webp", 1448, 89)
     save_variant("Hot Pink Brushstroke Bird Flock.png", "bird-flock.webp", 900, 89)
     save_variant("art_spotify.jpg", "about-art.webp", 1000, 82)
+    
+    # Band and member portraits used by the About carousel.
+    save_variant("sunkngardns.jpeg", "member-sunkngardns.webp", 1200, 86)
+    save_variant("pulkit.jpeg", "member-pulkit.webp", 1200, 86)
+    save_variant("ashutosh.jpeg", "member-ashutosh.webp", 1200, 86)
 
     save_variant("1000114676.jpeg", "latife-cover-640.webp", 640, 82)
     save_variant("1000114676.jpeg", "latife-cover-960.webp", 960, 82)
