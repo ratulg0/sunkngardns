@@ -1874,7 +1874,7 @@
 }
 
 
-/* LATIFE — present Rukhsar and Sarhadein as songs within one continuing album. */
+/* LATIFE — present Rukhsar and Sarhadein as tracks from the same release. */
 .album-feature {
   display: grid;
   grid-template-columns: minmax(0, .98fr) minmax(0, 1.02fr);
@@ -1911,41 +1911,9 @@
   transition: transform .55s cubic-bezier(.2,.7,.2,1);
 }
 
-.album-cover::after {
-  content: "";
-  position: absolute;
-  inset: 50% 0 0;
-  z-index: 1;
-  pointer-events: none;
-  background: linear-gradient(180deg, transparent, rgba(18, 18, 17, .5));
-  opacity: .75;
-}
-
 .album-cover:hover img,
 .album-cover:focus-visible img {
   transform: scale(1.015);
-}
-
-.album-cover-caption {
-  position: absolute;
-  z-index: 2;
-  left: 20px;
-  right: 20px;
-  bottom: 18px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  color: white;
-  font: 500 10px/1.2 var(--display);
-  letter-spacing: .16em;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, .5);
-}
-
-.album-cover-caption b {
-  color: var(--pink);
-  font-size: 17px;
-  font-weight: 500;
 }
 
 .album-details {
@@ -2106,13 +2074,6 @@
 }
 
 @media (max-width: 360px) {
-  .album-cover-caption {
-    left: 12px;
-    right: 12px;
-    bottom: 12px;
-    font-size: 8px;
-  }
-
   .track-row {
     grid-template-columns: 25px minmax(0, 1fr) auto;
     gap: 7px;
