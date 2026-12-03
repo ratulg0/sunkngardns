@@ -120,7 +120,7 @@
 
     const updateAboutSlide = (nextIndex) => {
       aboutActiveIndex = (nextIndex + aboutSlideCount) % aboutSlideCount;
-      const offset = (aboutActiveIndex * 100) / aboutSlideCount;
+      const offset = aboutActiveIndex * 100;
       aboutTrack.style.transform = 'translate3d(-' + offset + '%, 0, 0)';
 
       aboutSlides.forEach((slide, index) => {
